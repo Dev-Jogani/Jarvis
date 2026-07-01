@@ -1,0 +1,72 @@
+# JARVIS ROADMAP
+
+## Vision
+
+Build a modular personal automation platform (Jarvis) that can automate daily tasks, interact with different providers, and eventually become an AI-powered personal assistant.
+
+---
+
+# Version 1 - Messaging Platform (Current)
+
+## Goal
+
+Create a provider-independent messaging platform.
+
+### Completed
+
+- [x] Project setup
+- [x] Python installation
+- [x] Telegram Bot integration
+- [x] First message sent
+- [x] Initial project structure
+
+### Remaining
+
+- [x] Contact Manager
+- [x] Notification Layer
+- [x] Multiple Contacts
+- [x] Generalized commands (`/enable`, `/disable`, `/status`, `/help`)
+- [x] Personalized, human-toned replies (including edge cases: bare `/enable`, plain chat, unknown commands)
+- [x] Fail-fast startup check for a missing/invalid `BOT_TOKEN`
+- [x] End-to-end test against a real Telegram bot
+- [x] Refactor architecture — moved Telegram-specific receiving logic out of `core/` into `providers/telegram.py`; `core/` is now fully provider-agnostic on both send and receive paths
+- [ ] Fixed-time scheduler (currently only runs good_morning on startup)
+- [ ] Logging
+- [ ] Configuration
+- [ ] Documentation
+- [ ] GitHub Repository
+- [ ] Release v1.0.0
+
+---
+
+# Version 2
+
+- Weather Notifications
+- Reminder System
+- Birthday Wishes
+- Daily Quotes
+
+---
+
+# Version 3
+
+- WhatsApp Provider
+- Email Provider
+- Discord Provider
+
+---
+
+# Version 4
+
+- AI Brain
+- Memory
+- LangGraph
+- Tool Calling
+
+---
+
+# Version 5
+
+- Voice Assistant
+- Offline Support
+- Local LLM

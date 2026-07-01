@@ -1,0 +1,18 @@
+{
+    "contacts": [
+        {
+            "name": "Dev",
+            "chat_id": 2086834559,
+            "preferences": {
+                "good_morning": false
+            }
+        },
+        {
+            "name": "Hacker",
+            "chat_id": 1165949384,
+            "preferences": {
+                "good_morning": true
+            }
+        }
+    ]
+}
