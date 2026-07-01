@@ -22,7 +22,7 @@
 
 ### Git Milestone
 
-Not committed yet.
+Committed together with Sessions 1-4 in the initial commit below.
 
 ## Session 2
 
@@ -42,7 +42,7 @@ Not committed yet.
 
 ### Git Milestone
 
-Not committed yet.
+Committed together with Sessions 1-4 in the initial commit below.
 
 ## Session 3
 
@@ -59,7 +59,7 @@ Not committed yet.
 
 ### Git Milestone
 
-Not committed yet.
+Committed together with Sessions 1-4 in the initial commit below.
 
 ## Session 4 — Architecture fix
 
@@ -77,4 +77,4 @@ Not committed yet.
 
 ### Git Milestone
 
-Not committed yet.
+`44ef74c` — initial commit, covering all of Sessions 1-4. `.env` excluded via `.gitignore`; `data/contacts.json` tracked as-is (decided to version real contact data rather than gitignore it).

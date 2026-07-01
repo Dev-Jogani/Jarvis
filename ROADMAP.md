@@ -30,11 +30,12 @@ Create a provider-independent messaging platform.
 - [x] Fail-fast startup check for a missing/invalid `BOT_TOKEN`
 - [x] End-to-end test against a real Telegram bot
 - [x] Refactor architecture — moved Telegram-specific receiving logic out of `core/` into `providers/telegram.py`; `core/` is now fully provider-agnostic on both send and receive paths
+- [x] Git repository initialized, first commit made
 - [ ] Fixed-time scheduler (currently only runs good_morning on startup)
 - [ ] Logging
 - [ ] Configuration
 - [ ] Documentation
-- [ ] GitHub Repository
+- [ ] GitHub Repository (push local repo to a remote)
 - [ ] Release v1.0.0
 
 ---
