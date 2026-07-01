@@ -4,7 +4,7 @@
             "name": "Dev",
             "chat_id": 2086834559,
             "preferences": {
-                "good_morning": false
+                "good_morning": true
             }
         },
         {

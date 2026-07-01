@@ -242,6 +242,7 @@ Example:
 .env
 
 BOT_TOKEN
+GOOD_MORNING_TIME
 API_KEYS
 ```
 
@@ -307,14 +308,13 @@ Completed:
 - Notification Layer
 - Generalized command system (`/enable <task>`, `/disable <task>`, `/status`, `/help`)
 - Command/message replies routed back to the user through the provider
-- Startup scheduler (`core/scheduler.py`) — runs `good_morning` once each time Jarvis starts
 - Warm, personalized reply copy for every case (welcome, enable/disable, status, help, plain chat, malformed commands, unknown tasks)
 - Personalized `good_morning` messages (addresses each contact by name)
 - Fail-fast `BOT_TOKEN` verification at startup (`verify_token()` in `providers/telegram.py`) — Jarvis now exits with a clear error instead of silently doing nothing if the token is missing/invalid/unreachable
 - Verified working end-to-end against a real Telegram bot
 - Provider independence fixed on the receiving path: `core/telegram_receiver.py` (which hardcoded Telegram's API directly inside `core/`) was replaced by a generic `core/receiver.py` + `providers/telegram.py:get_updates()`. `core/` now has zero knowledge of Telegram on either the send or receive path.
+- Real fixed-time scheduler (`core/scheduler.py`) — `good_morning` fires daily at `GOOD_MORNING_TIME` (configurable via `.env`, default `07:00`) using the `schedule` package, checked every iteration of `main.py`'s loop via `run_pending()`. Replaces the old startup-only trigger.
 
 Next:
 
-- Replace startup scheduler with a real fixed daily-time scheduler
 - Logging

@@ -31,7 +31,7 @@ Create a provider-independent messaging platform.
 - [x] End-to-end test against a real Telegram bot
 - [x] Refactor architecture — moved Telegram-specific receiving logic out of `core/` into `providers/telegram.py`; `core/` is now fully provider-agnostic on both send and receive paths
 - [x] Git repository initialized, first commit made
-- [ ] Fixed-time scheduler (currently only runs good_morning on startup)
+- [x] Fixed-time scheduler — `good_morning` now fires daily at `GOOD_MORNING_TIME` via the `schedule` package, not just once at startup
 - [ ] Logging
 - [ ] Configuration
 - [ ] Documentation

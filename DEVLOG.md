@@ -78,3 +78,21 @@ Committed together with Sessions 1-4 in the initial commit below.
 ### Git Milestone
 
 `44ef74c` — initial commit, covering all of Sessions 1-4. `.env` excluded via `.gitignore`; `data/contacts.json` tracked as-is (decided to version real contact data rather than gitignore it).
+
+## Session 5 — Real fixed-time scheduler
+
+### Completed
+
+- Added the `schedule` package as a dependency
+- `config.py` now exposes `GOOD_MORNING_TIME` (from `.env`, defaults to `07:00`)
+- `core/scheduler.py` rewritten: `setup_schedule()` registers `run_good_morning` against `GOOD_MORNING_TIME`; `run_pending()` checks and fires it. Replaces the old `run_startup_tasks()` which only ran once at process start.
+- `main.py` calls `setup_schedule()` once at startup, then `run_pending()` every loop iteration alongside the Telegram poll, so the job fires automatically at the configured time every day
+
+### Important Decisions
+
+- The old "run once on startup" behavior was fully replaced, not kept alongside the new scheduler — it was explicitly a temporary testing shortcut, and the real goal was always a fixed daily time.
+- `good_morning` still only fires while `main.py` is running. This isn't a bug in the scheduler — it's inherent to any process-based scheduler. Reliable daily delivery requires Jarvis to be running continuously (laptop awake, or eventually hosted on an always-on device), which is a deployment concern, not a scheduling one.
+
+### Git Milestone
+
+Not committed yet.

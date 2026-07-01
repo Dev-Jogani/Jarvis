@@ -26,17 +26,18 @@ Messaging Platform
 - Tested end-to-end against a real Telegram bot: registration, `/enable morning`, `/disable morning`, `/status`, `/help`, unknown commands, and the good_morning send all confirmed working
 - Fixed a real architecture violation: moved all Telegram-specific receiving logic (polling, offset, response parsing) out of `core/` and into `providers/telegram.py` as `get_updates()`. `core/receiver.py` (replacing `core/telegram_receiver.py`) is now fully provider-agnostic; `main.py` is the composition root that wires the concrete provider in.
 - Initialized git and made the first commit (`44ef74c`) — `.env` correctly excluded via `.gitignore`; `data/contacts.json` tracked as-is per decision to version real contact data rather than gitignore it
+- Replaced the startup-only trigger with a real fixed-time daily scheduler using the `schedule` package. `core/scheduler.py` now registers `run_good_morning` against `GOOD_MORNING_TIME` (from `config.py`, defaults to `07:00`); `main.py`'s loop calls `run_pending()` every iteration so the job fires automatically once a day, as long as Jarvis is running at that time.
 
 ## Current Task
 
-Real fixed-time daily scheduler (replace startup trigger with e.g. 07:00 daily run)
+None — messaging platform v1 core loop is feature-complete. Remaining items are polish (logging, config docs) and deployment (GitHub, always-on hosting).
 
 ## Next Tasks
 
-1. Fixed-time scheduler (likely via `schedule` package, checked in the main loop)
-2. Structured logging (replace `print()` debug statements)
-3. Clean up remaining debug prints in `providers/telegram.py`
-4. Push to a GitHub repository
+1. Structured logging (replace `print()` debug statements)
+2. Clean up remaining debug prints in `providers/telegram.py`
+3. Push to a GitHub repository
+4. Decide on always-on hosting (laptop with sleep disabled vs. a small always-on device/VPS) so `GOOD_MORNING_TIME` reliably fires daily
 
 ## Notes
 

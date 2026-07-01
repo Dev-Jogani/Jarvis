@@ -2,7 +2,7 @@ import sys
 import time
 
 from core.receiver import run_listener
-from core.scheduler import run_startup_tasks
+from core.scheduler import setup_schedule, run_pending
 from providers.telegram import get_updates, send_message, verify_token
 from config import BOT_TOKEN
 
@@ -15,6 +15,7 @@ def start_listener():
 
         try:
             run_listener(get_updates, send_message)
+            run_pending()
 
         except Exception as e:
             print("Receiver error:", e)
@@ -28,6 +29,6 @@ if __name__ == "__main__":
         print("BOT_TOKEN is invalid, missing, or unreachable. Check your .env file and internet connection.")
         sys.exit(1)
 
-    run_startup_tasks()
+    setup_schedule()
 
     start_listener()
